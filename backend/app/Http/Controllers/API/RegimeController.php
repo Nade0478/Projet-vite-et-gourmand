@@ -10,32 +10,32 @@ class RegimeController extends Controller
 {
     public function index()
     {
-        return Regime::with('menu')->get();
+        return Regime::all();
     }
 
     public function store(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
             'libelle' => 'required|string|unique:regimes,libelle',
         ]);
 
-        return Regime::create($request->all());
+        return Regime::create($data);
     }
 
     public function show(Regime $regime)
     {
-        return $regime->load('menu');
+        return $regime->load('menus');
     }
 
     public function update(Request $request, Regime $regime)
     {
-        $request->validate([
+        $data = $request->validate([
             'libelle' => 'required|string|unique:regimes,libelle,' . $regime->id,
         ]);
 
-        $regime->update($request->all());
+        $regime->update($data);
 
-        return $regime->load('menu');
+        return $regime;
     }
 
     public function destroy(Regime $regime)
