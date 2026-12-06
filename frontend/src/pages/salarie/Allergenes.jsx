@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import useFetch from "../../hooks/useFetch";
 import Loader from "../../components/ui/Loader";
 import Navbar from "../../components/layout/Navbar";
@@ -30,6 +31,10 @@ export default function Allergenes() {
     <>
       <Navbar />
       <div className="container my-4">
+        <Link to="/salarie" className="btn btn-outline-secondary btn-sm mb-3">
+          ← Retour au tableau de bord
+        </Link>
+
         <h1 className="fw-bold mb-4">Allergènes</h1>
 
         {error && (

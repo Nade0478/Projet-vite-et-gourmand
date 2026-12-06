@@ -14,6 +14,14 @@ class CommandeController extends Controller
         return Commande::with('user', 'menu')->get();
     }
 
+    public function mesCommandes()
+    {
+        return Commande::with('menu')
+            ->where('user_id', auth()->id())
+            ->orderByDesc('date_commande')
+            ->get();
+    }
+    
     public function store(Request $request)
     {
         $request->validate([

@@ -24,4 +24,10 @@ class Regime extends Model
     {
         return $this->hasMany(Menu::class);
     }
+
+    // Un régime possède plusieurs plats
+    public function plats()
+    {
+        return $this->hasMany(Plat::class);
+    }
 }

@@ -4,6 +4,9 @@ import PlatEditor from "./PlatEditor";
 
 const API_URL = process.env.REACT_APP_API_URL || "http://localhost:8000/api";
 
+const toList = (json) =>
+  Array.isArray(json) ? json : Array.isArray(json?.data) ? json.data : [];
+
 export default function PlatList() {
   const [plats, setPlats] = useState([]);
   const [allergenes, setAllergenes] = useState([]);
@@ -11,45 +14,41 @@ export default function PlatList() {
   const [editingPlat, setEditingPlat] = useState(null);
 
   const token = localStorage.getItem("auth_token");
+  const headers = { Authorization: `Bearer ${token}` };
 
   const fetchPlats = async () => {
-    const response = await fetch(`${API_URL}/plats`, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    setPlats(await response.json());
+    const response = await fetch(`${API_URL}/plats`, { headers });
+    const json = await response.json();
+    console.log("PLATS[0]", JSON.stringify(toList(json)[0]));
+    setPlats(toList(json));
   };
 
   const fetchAllergenes = async () => {
-    const response = await fetch(`${API_URL}/allergenes`, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    setAllergenes(await response.json());
+    const response = await fetch(`${API_URL}/allergenes`, { headers });
+    const json = await response.json();
+    console.log("ALLERGENES[0]", JSON.stringify(toList(json)[0]));
+    setAllergenes(toList(json));
   };
 
   const fetchRegimes = async () => {
-    const response = await fetch(`${API_URL}/regimes`, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    setRegimes(await response.json());
+    const response = await fetch(`${API_URL}/regimes`, { headers });
+    const json = await response.json();
+    console.log("REGIMES[0]", JSON.stringify(toList(json)[0]));
+    setRegimes(toList(json));
   };
 
   const handleDelete = async (id) => {
-    await fetch(`${API_URL}/plats/${id}`, {
-      method: "DELETE",
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    await fetch(`${API_URL}/plats/${id}`, { method: "DELETE", headers });
     fetchPlats();
   };
 
   const handleUpdate = async (form) => {
-    await fetch(`${API_URL}/plats/${editingPlat.id}`, {
+    const response = await fetch(`${API_URL}/plats/${editingPlat.id}`, {
       method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
+      headers: { ...headers, "Content-Type": "application/json" },
       body: JSON.stringify(form),
     });
+    console.log("PUT plat", response.status, await response.json());
 
     setEditingPlat(null);
     fetchPlats();

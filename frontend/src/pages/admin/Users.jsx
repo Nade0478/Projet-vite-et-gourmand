@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 import UserList from "../../components/users/UserList";
@@ -108,6 +109,10 @@ export default function Users() {
     <>
       <Navbar />
       <div className="container my-5">
+        <Link to="/admin" className="btn btn-outline-secondary btn-sm mb-3">
+          ← Retour au tableau de bord
+        </Link>
+
         <div className="d-flex justify-content-between align-items-center mb-4">
           <h1 className="fw-bold mb-0">Gestion des utilisateurs</h1>
           {!showEditor && (

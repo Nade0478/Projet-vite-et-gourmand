@@ -14,7 +14,7 @@ return new class extends Migration
             // Champs principaux
             $table->string('titre_plat');
             $table->text('description')->nullable();
-            $table->string('photo_path')->nullable(); // chemin vers l'image
+            $table->string('photo_path')->nullable(); 
 
             $table->timestamps();
         });

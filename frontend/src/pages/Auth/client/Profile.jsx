@@ -3,7 +3,11 @@ import Navbar from "../../../components/layout/Navbar";
 import Footer from "../../../components/layout/Footer";
 import useAuth from "../../../hooks/useAuth";
 
-// À adapter : ces chemins doivent exister dans ton fichier de routes
+const LIENS_CLIENT = [
+  { label: "Mes commandes", path: "/commandes" },
+  { label: "Mes avis", path: "/avis" },
+];
+
 const LIENS_SALARIE = [
   { label: "Tableau de bord", path: "/salarie" },
   { label: "Commandes", path: "/salarie/commandes" },
@@ -46,6 +50,7 @@ export default function Profile() {
 
   const roleName = user.role?.name;
   const estSalarie = roleName === "salarie" || roleName === "administrateur";
+  const estClient = roleName === "client";
 
   return (
     <>
@@ -76,6 +81,22 @@ export default function Profile() {
             <h2 className="h5 fw-bold mb-3">Espace salarié</h2>
             <div className="d-flex flex-wrap gap-2">
               {LIENS_SALARIE.map((lien) => (
+                <Link
+                  key={lien.path}
+                  to={lien.path}
+                  className="btn btn-outline-dark"
+                >
+                  {lien.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+        {estClient && (
+          <div className="card shadow-sm p-4 mb-4">
+            <h2 className="h5 fw-bold mb-3">Espace client</h2>
+            <div className="d-flex flex-wrap gap-2">
+              {LIENS_CLIENT.map((lien) => (
                 <Link
                   key={lien.path}
                   to={lien.path}

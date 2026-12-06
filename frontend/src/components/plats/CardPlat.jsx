@@ -3,11 +3,11 @@ import React from "react";
 export default function CardPlat({ plat, onEdit, onDelete }) {
   return (
     <div className="card shadow-sm mb-4">
-      {/* Image */}
-      {plat.image && (
+      {/* Image : ton API renvoie photo_path (null pour l'instant) */}
+      {plat.photo_path && (
         <img
-          src={plat.image}
-          alt={plat.nom}
+          src={plat.photo_path}
+          alt={plat.titre_plat}
           className="card-img-top"
           style={{ height: "180px", objectFit: "cover" }}
         />
@@ -15,18 +15,15 @@ export default function CardPlat({ plat, onEdit, onDelete }) {
 
       <div className="card-body">
         {/* Nom */}
-        <h3 className="card-title">{plat.nom}</h3>
+        <h3 className="card-title">{plat.titre_plat}</h3>
 
         {/* Description */}
         <p className="card-text text-muted">{plat.description}</p>
 
-        {/* Prix */}
-        <p className="fw-bold fs-5">{plat.prix} €</p>
-
         {/* Allergènes */}
         {plat.allergenes?.length > 0 && (
           <p className="text-danger small">
-            Allergènes : {plat.allergenes.map((a) => a.nom).join(", ")}
+            Allergènes : {plat.allergenes.map((a) => a.libelle).join(", ")}
           </p>
         )}
 

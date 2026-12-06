@@ -15,12 +15,6 @@ class Plat extends Model
         'photo_path',
     ];
 
-    /*
-    |--------------------------------------------------------------------------
-    | RELATIONS
-    |--------------------------------------------------------------------------
-    */
-
     // Un plat appartient à plusieurs menus
     public function menu()
     {

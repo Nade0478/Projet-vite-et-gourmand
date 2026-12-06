@@ -35,6 +35,7 @@ Route::apiResource('avis', AvisController::class)->only(['index']);
 Route::middleware('auth:api')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/mes-commandes', [CommandeController::class, 'mesCommandes']);
 
     Route::apiResource('roles', RoleController::class);
     Route::apiResource('users', UserController::class);

@@ -72,6 +72,7 @@ export default function AppRoutes() {
           <Route path="/salarie/menus" element={<MenusAdmin />} />
           <Route path="/salarie/plats" element={<PlatsAdmin />} />
           <Route path="/salarie/allergenes" element={<AllergenesSalarie />} />
+          <Route path="/salarie/regimes" element={<RegimesAdmin />} />
         </Route>
 
         {/* Espace administrateur */}
