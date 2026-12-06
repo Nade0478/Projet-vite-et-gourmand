@@ -10,32 +10,32 @@ class ThemeController extends Controller
 {
     public function index()
     {
-        return Theme::with('menu')->get();
+        return Theme::all();
     }
 
     public function store(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
             'libelle' => 'required|string|unique:themes,libelle',
         ]);
 
-        return Theme::create($request->all());
+        return Theme::create($data);
     }
 
     public function show(Theme $theme)
     {
-        return $theme->load('menu');
+        return $theme;
     }
 
     public function update(Request $request, Theme $theme)
     {
-        $request->validate([
+        $data = $request->validate([
             'libelle' => 'required|string|unique:themes,libelle,' . $theme->id,
         ]);
 
-        $theme->update($request->all());
+        $theme->update($data);
 
-        return $theme->load('menu');
+        return $theme;
     }
 
     public function destroy(Theme $theme)

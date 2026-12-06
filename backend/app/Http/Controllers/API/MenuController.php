@@ -10,7 +10,7 @@ class MenuController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Menu::with(['regime', 'theme', 'plats']);
+        $query = Menu::with(['regime', 'theme', 'plats.allergenes']);
 
         if ($request->filled('theme_id')) {
             $query->where('theme_id', $request->theme_id);
@@ -42,7 +42,7 @@ class MenuController extends Controller
 
     public function show(Menu $menu)
     {
-        return $menu->load(['regime', 'theme', 'plats']);
+        return $menu->load(['regime', 'theme', 'plats.allergenes']);
     }
 
     public function update(Request $request, Menu $menu)
@@ -59,7 +59,7 @@ class MenuController extends Controller
 
         $menu->update($data);
 
-        return $menu->load(['regime', 'theme', 'plats']);
+        return $menu->load(['regime', 'theme', 'plats.allergenes']);
     }
 
     public function destroy(Menu $menu)

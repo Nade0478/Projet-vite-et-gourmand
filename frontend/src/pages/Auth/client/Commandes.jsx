@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../../../components/layout/Navbar";
 import Footer from "../../../components/layout/Footer";
 import useFetch from "../../../hooks/useFetch";
@@ -14,7 +15,10 @@ export default function Commandes() {
   return (
     <>
       <Navbar />
-      <div className="container my-5">
+      <div className="container my-4">
+        <Link to="/profile" className="btn btn-outline-secondary btn-sm mb-3">
+          ← Retour au tableau de bord
+        </Link>
         <h1 className="fw-bold mb-4">Mes commandes</h1>
 
         {loading && <p>Chargement...</p>}
