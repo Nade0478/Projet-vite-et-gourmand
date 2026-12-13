@@ -2,8 +2,8 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import MenusPage from "../pages/public/Menu";
 import MenuDetail from "../pages/public/MenuDetails";
-// import AdminMenuForm from "../pages/admin/Menus";
 import CardMenu from "../components/menus/CardMenu";
+import MenuEditor from "../components/menus/MenuEditor";
 
 // Données fictives
 const fakeMenus = [
@@ -18,7 +18,6 @@ const fakeMenus = [
     theme_id: 1,
     regime_id: 1,
   },
-  // ... idem pour le 2e menu
   {
     id: 2,
     titre: "Menu Festif",
@@ -80,19 +79,36 @@ describe("Menu", () => {
     });
   });
 
-  test("Suppression – un menu est supprimé après clic sur Supprimer", async () => {
-    const onDelete = jest.fn();
-    const onEdit = jest.fn();
-
+  test("Carte – la carte d'un menu affiche ses infos et le lien vers le détail", () => {
     render(
       <MemoryRouter>
-        <CardMenu menu={fakeMenus[0]} onDelete={onDelete} onEdit={onEdit} />
+        <CardMenu menu={fakeMenus[0]} />
       </MemoryRouter>
     );
 
-    const deleteButton = screen.getByRole("button", { name: /supprimer/i });
-    fireEvent.click(deleteButton);
+    expect(screen.getByText("Menu Midi Express")).toBeInTheDocument();
+    expect(screen.getByText(/15 € \/ pers\./)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /voir le détail/i })
+    ).toHaveAttribute("href", "/menus/1");
+  });
 
-    expect(onDelete).toHaveBeenCalledWith(1);
+  test("Formulaire – la création d'un menu envoie les données saisies", () => {
+    const onSubmit = jest.fn();
+
+    render(<MenuEditor onSubmit={onSubmit} />);
+
+    // Le premier champ texte du formulaire est « Nom du menu »
+    const [champNom] = screen.getAllByRole("textbox");
+    fireEvent.change(champNom, { target: { value: "Menu Test" } });
+
+    fireEvent.click(screen.getByRole("button", { name: /créer le menu/i }));
+
+    expect(onSubmit).toHaveBeenCalledWith({
+      nom: "Menu Test",
+      description: "",
+      prix: "",
+      regime_id: "",
+    });
   });
 });

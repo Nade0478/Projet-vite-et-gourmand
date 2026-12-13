@@ -1,30 +1,50 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Commandes from "../pages/Auth/client/Commandes";
 
-// ─────────────────────────────────────────────
-// 3. TESTS DES COMMANDES
-// ─────────────────────────────────────────────
-describe("Commandes", () => {
-  // ── Affichage page création ──
-  test("Création – la page de création de commande s'affiche", () => {
-    render(
-      <MemoryRouter>
-        <Commandes />
-      </MemoryRouter>
-    );
+// Helper : simule la réponse de l'API
+function mockFetch(data, ok = true) {
+  global.fetch = jest.fn().mockResolvedValue({
+    ok,
+    json: jest.fn().mockResolvedValue(data),
+  });
+}
 
-    expect(screen.getByText(/créer une commande/i)).toBeInTheDocument();
+describe("Commandes", () => {
+  afterEach(() => {
+    jest.clearAllMocks();
+    global.fetch = undefined;
   });
 
-  // ── Affichage historique ──
-  test("Historique – la page des commandes client s'affiche", () => {
+  test("Affichage – la page « Mes commandes » s'affiche", async () => {
+    mockFetch([]);
+
     render(
       <MemoryRouter>
         <Commandes />
       </MemoryRouter>
     );
 
-    expect(screen.getByText(/commandes client/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /mes commandes/i })
+    ).toBeInTheDocument();
+
+    await waitFor(() => {
+      expect(screen.queryByText(/chargement/i)).not.toBeInTheDocument();
+    });
+  });
+
+  test("Historique – un message s'affiche s'il n'y a aucune commande", async () => {
+    mockFetch([]);
+
+    render(
+      <MemoryRouter>
+        <Commandes />
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText(/pas encore de commande/i)).toBeInTheDocument();
+    });
   });
 });
